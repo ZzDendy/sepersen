@@ -2,7 +2,9 @@
 
 Keputusan visual yang mengikat. Skill tidak boleh mengubah ini.
 
-Reading this as: aplikasi pendamping harian pribadi, untuk pemakaian malam dan pagi, gaya dark-premium tenang, dial ENERGY 2 / RHYTHM 2 / MOTION 2.
+Reading this as: aplikasi pendamping harian pribadi, untuk pemakaian malam dan pagi, gaya editorial gelap hangat, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
+
+Rombak 3.0 (2026-12-18) atas permintaan pemilik "rombak design dan isi keseluruhan". Identitas (nama, nada, palet inti, font) dipertahankan, permukaan disederhanakan: tanpa teks bergradasi, tanpa bayangan tebal, tanpa kilau berulang.
 
 Sumber arah: file unduhan pengguna `/home/dendy/Downloads/sepersen.html` + `/home/dendy/Downloads/icon.svg` (ditimpa penuh ke `index.html` + `icon.svg` pada 2026-11-10). Ini arah pemilik, bukan selera agen.
 
@@ -23,10 +25,10 @@ Sepersen, teman harian 1% lebih baik. Nada: lembut, memaafkan, tanpa streak yang
 - Judul H1 clamp 34-42px spasi -0.025em, H2 21px. Angka orb 68px, timer 60px tabular-nums.
 
 ## Bentuk dan elevasi
-- Panel kaca radius 28px dengan tepi bergradasi + bayangan dalam. Alasan: kedalaman tanpa gambar.
+- Panel rata radius 28px dengan garis 1px. Alasan: bidang terbaca dari warna, bukan bayangan.
 - Tombol pil penuh. Alasan: target jempol 48px ke atas, konsisten di semua layar.
 - Nav kaca blur pil 5 tombol + indikator meluncur. Alasan: tetap terbaca saat scroll, posisi aktif jelas bergerak.
-- Cahaya: orb bernapas + cincin putar + timer bercahaya. Alasan: satu titik fokus per layar, bukan hiasan di mana-mana.
+- Cahaya: orb bernapas sekali saat muncul, tanpa cincin putar. Alasan: satu titik fokus per layar, bukan hiasan di mana-mana.
 - Tanpa badge di atas judul, tanpa ilustrasi generik, tanpa angka palsu.
 
 ## Layout
@@ -34,9 +36,9 @@ Mobile only, satu kolom, lebar maks 480px, padding sisi 20px. Bottom nav 5 tujua
 
 ## Motion (MOTION 2, transform dan opacity)
 - Masuk layar: tiap anak naik + fade bertahap 75ms. Alasan: menuntun mata dari atas ke bawah.
-- Orb: segmen menyala bertahap + napas 6 detik + cincin putar 9 detik. Alasan: kemajuan terasa hidup, bukan statis.
-- Tombol: kilau geser 6 detik + riak sentuh + pegas tekan. Alasan: umpan balik jempol yang terasa mahal.
-- Gelas air: terisi berurutan + tetes pegas. Alasan: momen minum dirayakan.
+- Orb: segmen menyala bertahap, jumlah segmen ikut kebiasaan aktif. Alasan: kemajuan terasa hidup, bukan statis, dan bisa penuh.
+- Tombol: pegas tekan. Alasan: umpan balik jempol tanpa animasi berulang.
+- Gelas air: terisi berurutan. Alasan: momen minum dirayakan.
 - Grafik: batang tumbuh 900ms bertahap. Alasan: rekap terbaca tanpa kaget.
 - Semua mati total saat prefers-reduced-motion.
 
@@ -61,16 +63,16 @@ Mobile only, satu kolom, lebar maks 480px, padding sisi 20px. Bottom nav 5 tujua
 - Alasan: hal hal kecil ini yang membedakan app asli dari halaman web yang dibungkus.
 
 ## Struktur berkas
-- `index.html` markup, `style.css` tampilan, `app.js` perilaku. Dipisah supaya enak dirawat; isi CSS/JS sama persis dengan versi inline sebelumnya.
+- `index.html` markup, `style.css` tampilan, `logic.js` data murni (skema, migrasi, hitungan), `app.js` perilaku DOM, `logic.test.js` tes `node --test`. Alasan: logika data bisa diuji tanpa browser.
 - Service worker network-first untuk aset sendiri, cache saat offline. Alasan: update CSS/JS tidak ketahan cache lama.
 
 ## Layar
-1. Hari Ini: tanggal, orb 11 hal kecil, win 1%, mood, makan, air gelas, ritual pagi dan malam, jalan pintas.
+1. Hari Ini: sapa + tanggal, orb (5 inti + ritual aktif), win 1%, mood, makan, air gelas, ritual pagi dan malam yang bisa ditambah/diubah, ide kilat, niat, jalan pintas.
 2. Jurnal: 3 prompt, riwayat 10 terakhir, status kosong jujur.
 3. Bengong: 3 mode timer (Bengong 10, Fokus 15, Rem 10) + cincin progres.
 4. Ingat: jam makan, target air, tombol izin notifikasi.
-5. Ringkasan: rekap 7 hari dari data lokal. Hitung win, jurnal, gelas air, ritual, menit bengong dan fokus. Grafik air + daftar win + pips 11 per hari. Tanpa streak, tanpa cloud, tanpa angka palsu.
-- Penyimpanan lokal kunci `sepersen:v2` (skema baru, tidak migrasi otomatis dari skema lama `sepersen-day-*`; data lama tidak terbawa).
+5. Ringkasan: rekap 7 hari dari data lokal. Hitung win, jurnal, gelas air, ritual, menit bengong dan fokus. Grafik air, peta 28 hari, daftar win + pips per hari. Tanpa streak, tanpa cloud, tanpa angka palsu.
+- Penyimpanan lokal kunci `sepersen:v3`, skema berversi dengan migrasi otomatis dari `sepersen:v2` (dan normalisasi data yang rusak). `sepersen:v2` dibiarkan utuh sebagai jaring pengaman.
 
 ## Optimasi HP kentang (tanpa ubah tampilan)
 - Latar tidak lagi bergerak (drift 30 detik dimatikan). Alasan: transform viewport tiap frame bikin scroll patah.
@@ -92,3 +94,11 @@ Mobile only, satu kolom, lebar maks 480px, padding sisi 20px. Bottom nav 5 tujua
 - Ritual bisa diganti: tiap baris punya tombol Ubah, isi nama baru atau kosongkan untuk mematikan. Kosong = baris redup, kotak mati, tidak dihitung di orb. Alasan: ritual tetap bukan cocok untuk semua orang, jadi pemilik app yang menentukan.
 - Mode hari berat: pilih Lelah atau Berat, Beranda menyusut jadi win, makan, air saja; ritual, ide, niat menunggu. Muncul satu win lama sebagai pengingat. Alasan: hari berat butuh lebih sedikit, bukan lebih banyak.
 - Cadangan: tombol Ekspor data (JSON ke Unduhan; di APK lewat jembatan unduh, di browser lewat unduhan biasa) dan Impor data (pilih berkas, ganti semua data). Alasan: data cuma di localStorage, hilang kalau cache dibersihkan atau ganti HP.
+
+## Pembaruan 3.0 (2026-12-18)
+- Orb dinamis: total segmen = 5 hal inti (win, 3 makan, air) + jumlah ritual aktif. Sebelumnya kaku 11 sehingga tidak pernah penuh saat ritual dimatikan. Mode hari berat menyusut ke 5.
+- Ritual bisa ditambah sendiri (maks 10), diubah, dan dihapus lewat editor bawah. Hapus minta konfirmasi karena centang lamanya ikut hilang.
+- Timer bengong/fokus/rem menyimpan sisa waktu, jadi tetap jalan saat pindah tab dan pulih setelah aplikasi ditutup (selama masih berjalan dihitung, kalau sudah lewat dihitung selesai).
+- Nav bawah jadi indikator pil meluncur per tab, bukan titik. Back Android lewat `window.kembali()`: tutup editor, tutup sambutan, atau balik ke Hari Ini.
+- Form tidak lagi ter-reset saat render ulang (win, jurnal tetap di tempatnya saat difokus).
+- Uji: `node --test logic.test.js` (12 tes) + alur browser Playwright (migrasi v2, hari berat, ekspor/impor, timer pulih, target sentuh 44px, tanpa error konsol).

@@ -1,6 +1,6 @@
 // Cache halaman dan aset untuk buka offline. Pengingat saat app tertutup ditangani alarm Android, bukan SW.
-const CACHE = "sepersen-dark-v8";
-const FILES = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "sepersen-v3-1";
+const FILES = ["./", "./index.html", "./style.css", "./logic.js", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

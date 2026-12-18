@@ -13,105 +13,157 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wH" hidden>
   <div class="sheet">
     <p class="date">Selamat datang di Sepersen.</p>
     <h1 id="wH">Siapkan 2 hal kecil dulu.</h1>
     <p class="mut">Semua boleh dilewati. Sepersen tetap jalan penuh tanpa satu pun izin ini. Data cuma di HP, tidak dikirim ke mana pun.</p>
-    <div class="perm"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div style="flex:1"><h2>Pengingat makan</h2><p>HP mengingatkan di jam makan. Di APK tetap bunyi walau aplikasi ditutup.</p><p class="row"><button class="ghost" id="wNotif">Nyalakan pengingat</button><span class="st" id="wNotifSt">Status: mati</span></p></div></div>
-    <div class="perm"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1.2 4-.8"/><path d="M12 3v8"/></svg></span><div style="flex:1"><h2>Getar momen penting</h2><p>Target air, jurnal, dan timer selesai terasa dirayakan. Coba dulu di sini.</p><p class="row"><button class="ghost" id="wBuzz">Coba getar</button><span class="st" id="wBuzzSt">Status: belum dicoba</span></p></div></div>
-    <p class="row" style="margin:14px 0 8px"><button class="btn" id="wStart">Mulai pakai Sepersen</button><button class="ghost" id="wLater">Lewati semua</button></p>
+    <div class="perm">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+      <div class="permBody">
+        <h2>Pengingat makan</h2>
+        <p>HP mengingatkan di jam makan. Di APK tetap bunyi walau aplikasi ditutup.</p>
+        <p class="row"><button class="ghost" id="wNotif">Nyalakan pengingat</button><span class="st" id="wNotifSt">Status: mati</span></p>
+      </div>
+    </div>
+    <div class="perm">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1.2 4-.8"/><path d="M12 3v8"/></svg></span>
+      <div class="permBody">
+        <h2>Getar momen penting</h2>
+        <p>Target air, jurnal, dan timer selesai terasa dirayakan. Coba dulu di sini.</p>
+        <p class="row"><button class="ghost" id="wBuzz">Coba getar</button><span class="st" id="wBuzzSt">Status: belum dicoba</span></p>
+      </div>
+    </div>
+    <p class="row welcomeFoot"><button class="btn" id="wStart">Mulai pakai Sepersen</button><button class="ghost" id="wLater">Lewati semua</button></p>
   </div>
 </div>
-<div class="wrap">
 
-<section id="home">
-  <p class="date" id="greet"></p>
-  <h1>Satu hal kecil hari ini sudah cukup.</h1>
-  <div class="orb boot" id="orb" role="img" aria-label="Kemajuan hari ini">
+<main class="wrap">
+
+<section id="home" aria-labelledby="homeH">
+  <header class="hd">
+    <p class="date" id="greet"></p>
+    <h1 id="homeH">Satu hal kecil hari ini sudah cukup.</h1>
+  </header>
+
+  <div class="orb" id="orb" role="img" aria-label="Kemajuan hari ini">
     <svg viewBox="0 0 220 220" aria-hidden="true" id="segs"></svg>
-    <div><div class="num" id="cnt">0</div><small>dari 11 hal kecil</small></div>
+    <div class="orbCore">
+      <div class="num" id="cnt">0</div>
+      <small id="cntSub">dari 11 hal kecil</small>
+    </div>
   </div>
-  <p class="mut" id="heavyNote" hidden></p>
-  <div class="panel">
+  <p class="mut note" id="heavyNote" hidden></p>
+
+  <div class="panel" id="winPanel">
     <h2>Win 1% hari ini</h2>
     <label class="f" for="win">Satu hal kecil yang beres</label>
     <input type="text" id="win" maxlength="140" placeholder="Contoh: rapikan kasur setelah bangun" autocomplete="off">
-    <p class="row" style="margin:14px 0 0"><button class="btn" id="winSave">Simpan win</button><span class="ok" id="winOk" hidden>Tersimpan.</span></p>
+    <p class="row tight"><button class="btn" id="winSave">Simpan win</button><span class="ok" id="winOk" hidden>Tersimpan.</span></p>
   </div>
+
   <div class="sec">
     <h2>Energimu sekarang</h2>
     <p class="mut">Pilih yang paling dekat, 10 detik saja.</p>
-    <div class="chips" id="moods" role="group" aria-label="Pilih energi">
-      <button class="chip" data-m="Segar">Segar</button><button class="chip" data-m="Tenang">Tenang</button><button class="chip" data-m="Biasa">Biasa</button><button class="chip" data-m="Lelah">Lelah</button><button class="chip" data-m="Berat">Berat</button>
-    </div>
+    <div class="chips" id="moods" role="group" aria-label="Pilih energi"></div>
   </div>
+
   <div class="sec">
     <h2>Makan</h2>
     <label class="meal"><input type="checkbox" data-meal="0"><span>Sarapan</span><time data-t="0"></time></label>
     <label class="meal"><input type="checkbox" data-meal="1"><span>Makan siang</span><time data-t="1"></time></label>
     <label class="meal"><input type="checkbox" data-meal="2"><span>Makan malam</span><time data-t="2"></time></label>
   </div>
+
   <div class="sec">
     <h2>Air putih</h2>
     <p class="mut" id="wTxt" aria-live="polite"></p>
     <div class="glasses" id="glasses" role="group" aria-label="Gelas air"></div>
   </div>
-<div class="sec opsional">
-    <h2>Ritual pagi</h2>
-    <label class="meal"><input type="checkbox" data-r="0"><span data-rl="0">Bangun tanpa scroll</span><button class="ghost ubah" data-rubah="0" aria-label="Ubah ritual pagi 1">Ubah</button></label>
-    <label class="meal"><input type="checkbox" data-r="1"><span data-rl="1">Minum air putih</span><button class="ghost ubah" data-rubah="1" aria-label="Ubah ritual pagi 2">Ubah</button></label>
-    <label class="meal"><input type="checkbox" data-r="2"><span data-rl="2">Rapikan kasur</span><button class="ghost ubah" data-rubah="2" aria-label="Ubah ritual pagi 3">Ubah</button></label>
+
+  <div class="sec opsional" id="ritualSec">
+    <div class="secHead">
+      <h2>Ritual</h2>
+      <button class="ghost mini" id="ritAdd">Tambah ritual</button>
+    </div>
+    <p class="mut" id="ritHint">Pagi dan malam, pilih yang benar-benar kamu lakukan.</p>
+    <div id="ritualList"></div>
   </div>
-<div class="sec opsional">
-    <h2>Ritual malam</h2>
-    <label class="meal"><input type="checkbox" data-r="3"><span data-rl="3">Taruh HP di luar kamar</span><button class="ghost ubah" data-rubah="3" aria-label="Ubah ritual malam 1">Ubah</button></label>
-    <label class="meal"><input type="checkbox" data-r="4"><span data-rl="4">Tulis jurnal 1 menit</span><button class="ghost ubah" data-rubah="4" aria-label="Ubah ritual malam 2">Ubah</button></label>
-    <label class="meal"><input type="checkbox" data-r="5"><span data-rl="5">Tidur sebelum larut</span><button class="ghost ubah" data-rubah="5" aria-label="Ubah ritual malam 3">Ubah</button></label>
-  </div>
+
   <div class="sec opsional">
-    <h2>Ide kilat</h2>
+    <div class="secHead">
+      <h2>Ide kilat</h2>
+      <span class="count" id="ideCount">0/50</span>
+    </div>
     <p class="mut">Ada ide lewat? Tulis 1 baris, biar nggak hilang.</p>
     <label class="f" for="ide">Ide barusan apa</label>
-    <div class="row" style="margin-top:8px"><input type="text" id="ide" maxlength="140" placeholder="Contoh: masak nasi habis solat" autocomplete="off" style="flex:1;min-width:0"><button class="btn" id="ideSave">Catat</button></div>
+    <div class="row">
+      <input type="text" id="ide" maxlength="140" placeholder="Contoh: masak nasi habis solat" autocomplete="off" class="grow">
+      <button class="btn" id="ideSave">Catat</button>
+    </div>
     <ul class="wk" id="ideList"></ul>
   </div>
+
   <div class="sec opsional">
-    <h2>Niat</h2>
+    <div class="secHead">
+      <h2>Niat</h2>
+      <span class="count" id="niatCount">0</span>
+    </div>
     <p class="mut">Niat mau apa, kapan bunyinya. Misal: masak nasi habis solat.</p>
     <label class="f" for="niatApa">Mau apa</label>
     <input type="text" id="niatApa" maxlength="140" placeholder="Contoh: masak nasi" autocomplete="off">
-    <div class="row" style="margin-top:8px">
-      <div style="flex:1;min-width:0"><label class="f" for="niatJam">Jam berapa</label><input type="time" id="niatJam"></div>
-      <div><label class="f" for="niatUlang">Ulangi</label><button class="ghost" id="niatUlang" aria-pressed="false" style="min-width:120px">Sekali saja</button></div>
+    <div class="row">
+      <div class="grow">
+        <label class="f" for="niatJam">Jam berapa</label>
+        <input type="time" id="niatJam">
+      </div>
+      <div>
+        <span class="f">Ulangi</span>
+        <button class="ghost" id="niatUlang" aria-pressed="false">Sekali saja</button>
+      </div>
     </div>
-    <p class="row" style="margin-top:10px"><button class="btn" id="niatSave">Pasang pengingat</button><span class="ok" id="niatOk" hidden>Terpasang.</span></p>
+    <p class="row"><button class="btn" id="niatSave">Pasang pengingat</button><span class="ok" id="niatOk" hidden>Terpasang.</span></p>
     <ul class="wk" id="niatList"></ul>
   </div>
+
   <div class="sec">
     <h2>Mulai dari sini</h2>
-    <p class="rit"><button class="ghost" data-go="jurnal">Tulis jurnal 1 menit</button><button class="ghost" data-go="bengong">Bengong 10 menit</button><button class="ghost" data-go="fokus">Fokus 15 menit</button></p>
+    <p class="rit">
+      <button class="ghost" data-go="jurnal">Tulis jurnal 1 menit</button>
+      <button class="ghost" data-go="bengong">Bengong 10 menit</button>
+      <button class="ghost" data-go="fokus">Fokus 15 menit</button>
+    </p>
   </div>
 </section>
 
-<section id="jurnal" hidden>
-  <p class="date">Malam hari, sebelum tidur.</p>
-  <h1>Jurnal 1 menit</h1>
+<section id="jurnal" aria-labelledby="jurnalH" hidden>
+  <header class="hd">
+    <p class="date">Malam hari, sebelum tidur.</p>
+    <h1 id="jurnalH">Jurnal 1 menit</h1>
+  </header>
   <p class="mut">Tiga pertanyaan, satu kalimat tiap pertanyaan sudah cukup.</p>
   <div class="panel">
     <label class="f" for="j1">Apa yang kamu syukuri hari ini</label><textarea id="j1" maxlength="500"></textarea>
     <label class="f" for="j2">Apa pelajaran kecilnya</label><textarea id="j2" maxlength="500"></textarea>
     <label class="f" for="j3">Apa satu hal baik untuk besok</label><textarea id="j3" maxlength="500"></textarea>
-    <p class="row" style="margin:14px 0 0"><button class="btn" id="jSave">Simpan jurnal</button><span class="ok" id="jOk" hidden>Tersimpan. Tidur yang cukup ya.</span></p>
+    <p class="row tight"><button class="btn" id="jSave">Simpan jurnal</button><span class="ok" id="jOk" hidden>Tersimpan. Tidur yang cukup ya.</span></p>
   </div>
-  <h2>Jurnal sebelumnya</h2><div id="hist"></div>
+  <h2>Jurnal sebelumnya</h2>
+  <div id="hist"></div>
 </section>
 
-<section id="bengong" hidden>
-  <p class="date">Pagi hari, sebelum cek HP.</p>
-  <h1 id="tTitle">Bengong 10 menit</h1>
+<section id="bengong" aria-labelledby="tTitle" hidden>
+  <header class="hd">
+    <p class="date">Pagi hari, sebelum cek HP.</p>
+    <h1 id="tTitle">Bengong 10 menit</h1>
+  </header>
   <p class="mut" id="tDesc">Duduk diam, tatap tembok, tidak perlu melakukan apa pun.</p>
-  <div class="modes" id="modes" role="group" aria-label="Pilih timer"><button data-mode="bengong" aria-pressed="true">Bengong 10</button><button data-mode="fokus" aria-pressed="false">Fokus 15</button><button data-mode="rem" aria-pressed="false">Rem 10</button></div>
+  <div class="modes" id="modes" role="group" aria-label="Pilih timer">
+    <button data-mode="bengong" aria-pressed="true">Bengong 10</button>
+    <button data-mode="fokus" aria-pressed="false">Fokus 15</button>
+    <button data-mode="rem" aria-pressed="false">Rem 10</button>
+  </div>
   <div class="timer" id="timer">
     <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="tr" cx="110" cy="110" r="100"/><circle class="pr" id="pr" cx="110" cy="110" r="100"/></svg>
     <div class="num" id="tShow" aria-live="off">10:00</div>
@@ -120,48 +172,87 @@
   <p class="mut center" id="tMsg" aria-live="polite"></p>
 </section>
 
-<section id="ingat" hidden>
-  <p class="date">Diatur sekali, jalan tiap hari.</p>
-  <h1>Pengingat makan dan minum</h1>
+<section id="ingat" aria-labelledby="ingatH" hidden>
+  <header class="hd">
+    <p class="date">Diatur sekali, jalan tiap hari.</p>
+    <h1 id="ingatH">Pengingat dan pengaturan</h1>
+  </header>
   <p class="mut">Pengingat bunyi di jam makan. Di APK tetap bunyi walau Sepersen ditutup.</p>
   <div class="panel">
+    <label class="f" for="nama">Panggil aku</label>
+    <input type="text" id="nama" maxlength="24" placeholder="Nama kamu, boleh kosong" autocomplete="off">
     <label class="f" for="s0">Sarapan pukul</label><input type="time" id="s0">
     <label class="f" for="s1">Makan siang pukul</label><input type="time" id="s1">
     <label class="f" for="s2">Makan malam pukul</label><input type="time" id="s2">
-    <label class="f" for="sw">Target air putih per hari (gelas)</label><input type="number" id="sw" min="1" max="20">
-    <p class="row" style="margin:14px 0 6px"><button class="btn" id="sSave">Simpan pengaturan</button><button class="ghost" id="notif">Nyalakan pengingat</button></p>
-    <p class="mut" id="nState" style="margin:0"></p>
-    <div class="row" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
-      <button class="ghost" id="ekspor">Ekspor data</button>
-      <button class="ghost" id="imporBtn">Impor data</button>
-      <input type="file" id="imporFile" accept="application/json,.json" hidden>
-    </div>
-    <p class="mut" style="margin:8px 0 0">Cadangan JSON. Simpan berkasnya; kalau cache HP terhapus atau ganti HP, impor lagi di sini.</p>
-    <p class="mut ver">Sepersen versi 2.4.1</p>
+    <label class="f" for="sw">Target air putih per hari (gelas)</label><input type="number" id="sw" min="1" max="20" inputmode="numeric">
+    <p class="row tight"><button class="btn" id="sSave">Simpan pengaturan</button><button class="ghost" id="notif">Nyalakan pengingat</button></p>
+    <p class="mut flat" id="nState"></p>
+  </div>
+
+  <div class="sec">
+    <h2>Getar</h2>
+    <p class="mut">Getar halus saat target air, jurnal, atau timer selesai.</p>
+    <button class="ghost" id="buzzToggle" aria-pressed="false">Getar: mati</button>
+  </div>
+
+  <div class="sec">
+    <h2>Cadangan data</h2>
+    <p class="mut">Data cuma di HP ini. Simpan berkas JSON, kalau cache terhapus atau ganti HP impor lagi di sini.</p>
+    <p class="row"><button class="ghost" id="ekspor">Ekspor data</button><button class="ghost" id="imporBtn">Impor data</button><input type="file" id="imporFile" accept="application/json,.json" hidden></p>
+    <p class="mut flat" id="backupNote"></p>
+  </div>
+
+  <div class="sec">
+    <h2>Tentang</h2>
+    <p class="mut">Sepersen versi 3.0.0. Tanpa akun, tanpa cloud, tanpa iklan.</p>
   </div>
 </section>
 
-<section id="ringkas" hidden>
-  <p class="date">Tujuh hari terakhir, dibaca pelan-pelan.</p>
-  <h1>Ringkasan 1%</h1>
+<section id="ringkas" aria-labelledby="ringkasH" hidden>
+  <header class="hd">
+    <p class="date">Tujuh hari terakhir, dibaca pelan-pelan.</p>
+    <h1 id="ringkasH">Ringkasan 1%</h1>
+  </header>
   <p class="mut" id="sumLine"></p>
   <div class="stats" id="stats"></div>
-  <h2 style="margin-top:22px">Air 7 hari</h2>
+  <h2>Air 7 hari</h2>
   <div class="bars" id="bars" role="img" aria-label="Grafik air putih 7 hari"></div>
-  <h2 style="margin-top:22px">Tujuh hari</h2>
+  <h2>28 hari terakhir</h2>
+  <p class="mut">Tiap kotak satu hari, makin terang makin banyak yang beres.</p>
+  <div class="heat" id="heat" role="img" aria-label="Peta 28 hari"></div>
+  <h2>Tujuh hari</h2>
   <ul class="wk" id="wk"></ul>
 </section>
 
-</div>
-<div class="toast" id="toast" role="status"></div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <nav aria-label="Navigasi utama">
-  <button data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Hari Ini</button>
-  <button data-tab="jurnal" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6"/></svg>Jurnal</button>
-  <button data-tab="bengong" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>Bengong</button>
-  <button data-tab="ingat" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Ingat</button>
-  <button data-tab="ringkas" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Ringkas</button>
+  <i class="ind" id="ind" aria-hidden="true"></i>
+  <button data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Hari Ini</button>
+  <button data-tab="jurnal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6"/></svg>Jurnal</button>
+  <button data-tab="bengong" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>Bengong</button>
+  <button data-tab="ingat" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Ingat</button>
+  <button data-tab="ringkas" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Ringkas</button>
 </nav>
 
+<div class="editor" id="ritEditor" role="dialog" aria-modal="true" aria-labelledby="ritEditorH" hidden>
+  <div class="sheet">
+    <h2 id="ritEditorH">Ritual baru</h2>
+    <label class="f" for="ritName">Namanya</label>
+    <input type="text" id="ritName" maxlength="40" placeholder="Contoh: jalan 10 menit" autocomplete="off">
+    <span class="f">Waktunya</span>
+    <div class="segMini" id="ritPart" role="group" aria-label="Waktu ritual">
+      <button data-part="pagi" aria-pressed="true">Pagi</button>
+      <button data-part="malam" aria-pressed="false">Malam</button>
+    </div>
+    <p class="row tight"><button class="btn" id="ritSave">Simpan</button><button class="ghost" id="ritCancel">Batal</button></p>
+    <p class="row"><button class="ghost danger" id="ritDelete" hidden>Hapus ritual</button></p>
+  </div>
+</div>
+
+<script src="logic.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
